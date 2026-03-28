@@ -1,0 +1,6 @@
+openai
+pymupdf
+fastapi
+uvicorn
+python-multipart
+jinja2

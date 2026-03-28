@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DDR Generator</title>
+</head>
+<body>
+    <h2>Upload Reports</h2>
+
+    <form id="uploadForm">
+        <label>Inspection PDF:</label><br>
+        <input type="file" id="inspection" required><br><br>
+
+        <label>Thermal PDF:</label><br>
+        <input type="file" id="thermal" required><br><br>
+
+        <button type="submit">Generate DDR</button>
+    </form>
+
+    <h3 id="result"></h3>
+
+    <script>
+        document.getElementById("uploadForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData();
+            formData.append("inspection", document.getElementById("inspection").files[0]);
+            formData.append("thermal", document.getElementById("thermal").files[0]);
+
+            const res = await fetch("/generate-ddr/", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await res.json();
+
+            document.getElementById("result").innerText =
+                data.message || JSON.stringify(data);
+        });
+    </script>
+</body>
+</html>
